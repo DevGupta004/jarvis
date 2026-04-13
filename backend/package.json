@@ -1,0 +1,36 @@
+{
+  "name": "vyom-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts --wake-daemon",
+    "greet": "tsx src/index.ts --greet",
+    "listen": "tsx src/index.ts --listen",
+    "jira": "tsx src/index.ts --jira",
+    "clap": "tsx src/index.ts --clap-daemon",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.25.0",
+    "@clack/prompts": "^0.7.0",
+    "@google-cloud/speech": "^6.0.0",
+    "chalk": "^5.3.0",
+    "diff": "^5.2.0",
+    "dotenv": "^16.4.0",
+    "elevenlabs": "^1.59.0",
+    "express": "^4.18.0",
+    "jira-client": "^8.2.2",
+    "naudiodon": "^2.0.4",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/diff": "^5.2.1",
+    "@types/express": "^4.17.21",
+    "@types/jira-client": "^7.1.9",
+    "@types/node": "^20.12.0",
+    "@types/ws": "^8.5.10",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.4.0"
+  }
+}

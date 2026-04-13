@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: #020810;
+  color: #ccc;
+  font-family: 'JetBrains Mono', monospace;
+  overflow: hidden;
+}
+
+/* ── Animated grid background ─────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Moving scan line */
+body::after {
+  content: '';
+  position: fixed;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,0.4), transparent);
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes scanline {
+  0%   { top: -2px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+#root { position: relative; z-index: 2; }
+
+/* ── Corner bracket mixin ─────────────────────────────────── */
+.hud-panel {
+  position: relative;
+}
+.hud-panel::before,
+.hud-panel::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: rgba(0,212,255,0.5);
+  border-style: solid;
+  z-index: 10;
+}
+.hud-panel::before {
+  top: 0; left: 0;
+  border-width: 1px 0 0 1px;
+}
+.hud-panel::after {
+  top: 0; right: 0;
+  border-width: 1px 1px 0 0;
+}
+.hud-panel-inner {
+  position: relative;
+}
+.hud-panel-inner::before,
+.hud-panel-inner::after {
+  content: '';
+  position: absolute;
+  width: 14px; height: 14px;
+  border-color: rgba(0,212,255,0.5);
+  border-style: solid;
+  z-index: 10;
+}
+.hud-panel-inner::before {
+  bottom: 0; left: 0;
+  border-width: 0 0 1px 1px;
+}
+.hud-panel-inner::after {
+  bottom: 0; right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* ── Glowing border panels ────────────────────────────────── */
+.panel-border {
+  border: 1px solid rgba(0,212,255,0.12);
+  background: rgba(0,8,20,0.8);
+  backdrop-filter: blur(4px);
+}
+
+/* ── Blinking critical badge ──────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+.blink { animation: blink 1s step-end infinite; }
+
+/* ── Priority bar fill ────────────────────────────────────── */
+@keyframes fillbar {
+  from { width: 0; }
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0,212,255,0.5); }

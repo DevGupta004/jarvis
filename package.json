@@ -1,0 +1,12 @@
+{
+  "name": "vyom",
+  "private": true,
+  "workspaces": ["backend", "dashboard"],
+  "scripts": {
+    "backend": "npm run dev --workspace=backend",
+    "dashboard": "npm run dev --workspace=dashboard",
+    "dev": "npm run backend & npm run dashboard",
+    "kill": "sh ./kill.sh",
+    "test": "npm test --workspace=backend"
+  }
+}
